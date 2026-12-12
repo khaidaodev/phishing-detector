@@ -292,6 +292,9 @@ python src/combined_url_eval.py # tests the combined model's combining rule agai
 
 First time you run the text or URL model, it downloads the relevant dataset automatically (email data is around 250MB, URL data around 15MB), then trains the model and prints out the results. `combine_model.py` and `adversarial.py` need the text and URL models trained first (they load the saved `.joblib` files from `models/`).
 
+The packages in `requirements.txt` are pinned to the exact versions I ran this with, on Python
+3.14.7, so installing from it gets the same ones.
+
 ## Where the data's from
 
 Kaggle has a "Phishing Email Dataset" that combines a bunch of older, well known email datasets. I couldn't get Kaggle's own download working from where I was building this, so I grabbed the same data off a GitHub copy of it instead, linked in `data/README.md` along with more detail on where each piece came from.
