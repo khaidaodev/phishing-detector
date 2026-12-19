@@ -305,6 +305,9 @@ The URL model uses PhiUSIIL, a dataset of real URLs from the UCI Machine Learnin
 
 `tests/` has pytest tests for the data loading (email and URL), the URL feature extraction, the URL path augmentation from stages 5 and 6, the combining step and its stage 7 confidence-weighting, the adversarial tricks in stage 4, and the real-URL evaluations from stages 6 and 7. I run them before committing anything that touches the models themselves. Commits are broken up by stage too, baseline text model, then the URL model, then combining the two, then adversarial testing, then the two rounds of fixing the URL training data bias, rather than one big dump at the end, so the history actually shows the order this got built in.
 
+The tests also run on GitHub on every push (`.github/workflows/tests.yml`), on Ubuntu with Python
+3.14 and the pinned versions from `requirements.txt`. None of them need the datasets.
+
 ## Tools used
 
 Python, pandas, scikit-learn (TF-IDF + logistic regression for the text model, Random Forest for the URL model), tldextract for pulling domains/subdomains out of URLs, matplotlib for the plots. Planning to add Hugging Face's `transformers` library later for a proper transformer model.
